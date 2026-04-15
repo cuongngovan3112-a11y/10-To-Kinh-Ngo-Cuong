@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bí Mật Của Phan Thiên Ân — Hành Trình Thay Đổi</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Lato:wght@300;400;700&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0D1B2A;
+    --navy-light: #162236;
+    --navy-mid: #1E3050;
+    --gold: #C9A84C;
+    --gold-light: #E4C97A;
+    --cream: #F5F0E6;
+    --cream-dark: #EDE5D5;
+    --white: #FDFBF7;
+    --text-primary: #1A1A2E;
+    --text-secondary: #4A4A6A;
+    --text-muted: #8A8AA8;
+    --shadow: 0 4px 32px rgba(13,27,42,0.10);
+    --shadow-lg: 0 8px 56px rgba(13,27,42,0.16);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
+  }
+  [data-theme="dark"] {
+    --cream: #0D1B2A;
+    --cream-dark: #162236;
+    --white: #1E3050;
+    --text-primary: #F5F0E6;
+    --text-secondary: #C4BDAF;
+    --text-muted: #7A7A96;
+    --shadow: 0 4px 32px rgba(0,0,0,0.40);
+    --shadow-lg: 0 8px 56px rgba(0,0,0,0.60);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text-primary);
+    min-height: 100vh;
+    transition: background 0.4s, color 0.4s;
+    overflow-x: hidden;
+  }
+
+  /* LAYOUT */
+  .app-shell { display: flex; min-height: 100vh; }
+  .sidebar {
+    width: 270px;
+    min-height: 100vh;
+    background: var(--navy);
+    position: fixed;
+    top: 0; left: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    transition: var(--transition);
+    box-shadow: 4px 0 24px rgba(0,0,0,0.18);
+  }
+  .sidebar-header {
+    padding: 32px 24px 20px;
+    border-bottom: 1px solid rgba(201,168,76,0.18);
+  }
+  .sidebar-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+  }
+  .sidebar-subtitle {
+    font-size: 11px;
+    color: rgba(245,240,230,0.45);
+    margin-top: 4px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .sidebar-nav { flex: 1; padding: 16px 0; overflow-y: auto; }
+  .nav-section-label {
+    font-size: 10px;
+    color: rgba(201,168,76,0.5);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 12px 24px 6px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 24px;
+    color: rgba(245,240,230,0.70);
+    cursor: pointer;
+    transition: var(--transition);
+    border-left: 3px solid transparent;
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+  .nav-item:hover { color: var(--gold-light); background: rgba(201,168,76,0.07); }
+  .nav-item.active {
+    color: var(--gold);
+    background: rgba(201,168,76,0.10);
+    border-left-color: var(--gold);
+    font-weight: 700;
+  }
+  .nav-item .nav-icon { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
+  .nav-item .nav-badge {
+    margin-left: auto;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 20px;
+  }
+  .sidebar-footer {
+    padding: 16px 24px;
+    border-top: 1px solid rgba(201,168,76,0.12);
+  }
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    color: rgba(245,240,230,0.5);
+    font-size: 13px;
+    transition: var(--transition);
+    background: none;
+    border: none;
+    width: 100%;
+    padding: 6px 0;
+  }
+  .theme-toggle:hover { color: var(--gold); }
+
+  /* MAIN CONTENT */
+  .main-content {
+    margin-left: 270px;
+    flex: 1;
+    min-height: 100vh;
+    padding: 40px 48px;
+    max-width: calc(100vw - 270px);
+  }
+  .page { display: none; animation: fadeIn 0.4s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* PAGE HEADERS */
+  .page-header { margin-bottom: 36px; }
+  .page-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .page-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .page-desc {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 620px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(201,168,76,0.10);
+    transition: var(--transition);
+  }
+  .card:hover { box-shadow: var(--shadow-lg); }
+  .card-grid { display: grid; gap: 20px; }
+  .card-grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .card-grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+  /* PRINCIPLE CARDS */
+  .principle-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid rgba(201,168,76,0.12);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+  }
+  .principle-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+  .principle-header {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    padding: 22px 26px;
+    position: relative;
+    overflow: hidden;
+  }
+  .principle-header::before {
+    content: '';
+    position: absolute;
+    top: -20px; right: -20px;
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.08);
+  }
+  .principle-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    color: var(--gold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .principle-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.3;
+  }
+  .principle-body { padding: 22px 26px; }
+  .principle-summary {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    margin-bottom: 18px;
+    font-style: italic;
+    border-left: 3px solid var(--gold);
+    padding-left: 14px;
+  }
+  .principle-section { margin-bottom: 16px; }
+  .principle-section-title {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .principle-section-text {
+    font-size: 13.5px;
+    color: var(--text-primary);
+    line-height: 1.72;
+  }
+  .principle-action-box {
+    background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.03));
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--text-primary);
+    line-height: 1.65;
+  }
+  .principle-quote {
+    margin-top: 16px;
+    padding: 14px 18px;
+    background: var(--navy);
+    border-radius: var(--radius-sm);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--gold-light);
+    line-height: 1.6;
+    text-align: center;
+  }
+  .expand-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 14px;
+    padding: 8px 16px;
+    background: none;
+    border: 1px solid rgba(201,168,76,0.35);
+    border-radius: 30px;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .expand-btn:hover { background: var(--gold); color: var(--navy); }
+  .principle-expanded { display: none; }
+  .principle-expanded.open { display: block; }
+
+  /* PROGRESS BAR */
+  .progress-bar-wrap { background: rgba(201,168,76,0.12); border-radius: 10px; height: 6px; overflow: hidden; }
+  .progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius: 10px; transition: width 0.6s ease; }
+
+  /* TAGS / BADGES */
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  .badge-gold { background: rgba(201,168,76,0.15); color: var(--gold); }
+  .badge-navy { background: rgba(13,27,42,0.08); color: var(--navy); }
+  .badge-green { background: rgba(52,168,83,0.12); color: #2D8A50; }
+  .badge-red { background: rgba(220,53,69,0.10); color: #C53030; }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    text-decoration: none;
+  }
+  .btn-primary { background: var(--navy); color: var(--gold); }
+  .btn-primary:hover { background: var(--navy-mid); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(13,27,42,0.25); }
+  .btn-gold { background: var(--gold); color: var(--navy); }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,168,76,0.35); }
+  .btn-outline { background: none; border: 2px solid var(--gold); color: var(--gold); }
+  .btn-outline:hover { background: var(--gold); color: var(--navy); }
+  .btn-sm { padding: 8px 18px; font-size: 12px; }
+
+  /* === DASHBOARD === */
+  .dashboard-hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 60%, #2A4570 100%);
+    border-radius: 20px;
+    padding: 36px 40px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+  }
+  .dashboard-hero::after {
+    content: '🌟';
+    font-size: 120px;
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.07;
+  }
+  .dashboard-hero h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 6px;
+  }
+  .dashboard-hero p { color: rgba(255,255,255,0.65); font-size: 15px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+  .stat-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(201,168,76,0.10);
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .recent-activity { }
+  .activity-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+  }
+  .activity-icon {
+    width: 38px; height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .activity-text { flex: 1; font-size: 13.5px; color: var(--text-primary); }
+  .activity-time { font-size: 11px; color: var(--text-muted); }
+
+  /* === QUIZ === */
+  .quiz-container { max-width: 680px; margin: 0 auto; }
+  .quiz-progress-bar {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 32px;
+  }
+  .quiz-step {
+    flex: 1;
+    height: 4px;
+    background: rgba(201,168,76,0.15);
+    border-radius: 4px;
+    transition: background 0.4s;
+  }
+  .quiz-step.done { background: var(--gold); }
+  .quiz-step.current { background: var(--gold-light); }
+  .quiz-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 36px 40px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid rgba(201,168,76,0.12);
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+  }
+  .quiz-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+  .quiz-q-num { font-size: 12px; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; }
+  .quiz-principle { font-size: 12px; color: var(--gold); font-weight: 700; }
+  .quiz-question {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1.45;
+    margin-bottom: 28px;
+    flex: 1;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 12px; }
+  .quiz-option {
+    padding: 14px 20px;
+    border: 1.5px solid rgba(201,168,76,0.22);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 14px;
+    color: var(--text-primary);
+    transition: var(--transition);
+    background: transparent;
+    text-align: left;
+    line-height: 1.5;
+  }
+  .quiz-option:hover:not([disabled]) { border-color: var(--gold); background: rgba(201,168,76,0.07); }
+  .quiz-option.correct { background: rgba(52,168,83,0.10); border-color: #2D8A50; color: #1A5E30; }
+  .quiz-option.wrong { background: rgba(220,53,69,0.08); border-color: #C53030; color: #9B2335; }
+  .quiz-feedback {
+    margin-top: 20px;
+    padding: 16px 20px;
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+    line-height: 1.65;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.correct-fb { background: rgba(52,168,83,0.08); border-left: 3px solid #2D8A50; color: #1E4D2E; }
+  .quiz-feedback.wrong-fb { background: rgba(201,168,76,0.08); border-left: 3px solid var(--gold); color: var(--text-primary); }
+  .quiz-nav { display: flex; justify-content: flex-end; margin-top: 24px; gap: 12px; }
+  .quiz-result {
+    text-align: center;
+    padding: 20px 0;
+  }
+  .quiz-score {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 10px;
+  }
+  .quiz-score-label {
+    font-size: 18px;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+  }
+
+  /* === FLASHCARDS === */
+  .flashcard-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .flashcard-counter { font-size: 14px; color: var(--text-secondary); }
+  .fc-scene {
+    perspective: 1000px;
+    width: 100%;
+    max-width: 680px;
+    margin: 0 auto 24px;
+    height: 340px;
+    cursor: pointer;
+  }
+  .fc-card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.65s cubic-bezier(0.4,0.2,0.2,1);
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 36px 44px;
+    text-align: center;
+    box-shadow: var(--shadow-lg);
+  }
+  .fc-front {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 100%);
+    border: 1px solid rgba(201,168,76,0.18);
+  }
+  .fc-back {
+    background: var(--white);
+    border: 1px solid rgba(201,168,76,0.18);
+    transform: rotateY(180deg);
+  }
+  .fc-front-label {
+    font-size: 11px;
+    color: rgba(201,168,76,0.6);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .fc-front-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 22px;
+    font-weight: 400;
+    color: #fff;
+    line-height: 1.55;
+  }
+  .fc-hint { margin-top: 20px; font-size: 12px; color: rgba(201,168,76,0.5); }
+  .fc-back-principle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 14px;
+  }
+  .fc-back-text {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.72;
+  }
+  .fc-nav { display: flex; justify-content: center; gap: 14px; align-items: center; }
+  .fc-nav-btn {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    border: 2px solid rgba(201,168,76,0.3);
+    background: var(--white);
+    color: var(--gold);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+  }
+  .fc-nav-btn:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .fc-feedback-btns { display: flex; gap: 10px; justify-content: center; margin-top: 16px; }
+  .fc-fb-btn {
+    padding: 8px 20px;
+    border-radius: 30px;
+    border: none;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .fc-fb-known { background: rgba(52,168,83,0.12); color: #1A5E30; }
+  .fc-fb-known:hover { background: #2D8A50; color: #fff; }
+  .fc-fb-review { background: rgba(220,53,69,0.08); color: #C53030; }
+  .fc-fb-review:hover { background: #C53030; color: #fff; }
+
+  /* === ACTION TRANSFORMATION === */
+  .action-section { margin-bottom: 28px; }
+  .action-section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .action-section-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .action-section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .checklist-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 18px;
+    margin-bottom: 8px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(201,168,76,0.12);
+    background: var(--white);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .checklist-item:hover { background: rgba(201,168,76,0.05); }
+  .checklist-item.checked { background: rgba(52,168,83,0.06); border-color: rgba(52,168,83,0.25); }
+  .checklist-checkbox {
+    width: 20px; height: 20px;
+    border-radius: 5px;
+    border: 2px solid rgba(201,168,76,0.4);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 2px;
+    transition: var(--transition);
+    font-size: 12px;
+  }
+  .checklist-item.checked .checklist-checkbox {
+    background: #2D8A50;
+    border-color: #2D8A50;
+    color: #fff;
+  }
+  .checklist-text { flex: 1; }
+  .checklist-title { font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 3px; }
+  .checklist-desc { font-size: 12.5px; color: var(--text-secondary); line-height: 1.55; }
+  .if-then-box {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(201,168,76,0.12);
+    margin-bottom: 8px;
+  }
+  .if-then-row { display: flex; gap: 14px; align-items: flex-start; }
+  .if-then-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .if-tag { background: rgba(13,27,42,0.08); color: var(--navy); }
+  [data-theme="dark"] .if-tag { background: rgba(201,168,76,0.12); color: var(--gold); }
+  .then-tag { background: rgba(201,168,76,0.15); color: var(--gold); }
+  .if-then-text { font-size: 13.5px; color: var(--text-primary); line-height: 1.6; }
+  .avoid-box {
+    background: rgba(220,53,69,0.05);
+    border: 1px solid rgba(220,53,69,0.15);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    font-size: 13.5px;
+    color: var(--text-primary);
+    line-height: 1.65;
+    margin-bottom: 8px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .avoid-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  /* === COMMON MISTAKES === */
+  .mistake-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 22px 26px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(201,168,76,0.10);
+    margin-bottom: 16px;
+    border-left: 4px solid #C53030;
+    transition: var(--transition);
+  }
+  .mistake-card:hover { box-shadow: var(--shadow-lg); transform: translateX(3px); }
+  .mistake-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .mistake-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #C53030;
+    min-width: 32px;
+  }
+  .mistake-title { font-size: 16px; font-weight: 700; color: var(--text-primary); flex: 1; }
+  .mistake-example {
+    font-size: 13px;
+    font-style: italic;
+    color: var(--text-secondary);
+    background: rgba(220,53,69,0.04);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 10px 0;
+    border-left: 2px solid rgba(220,53,69,0.25);
+    line-height: 1.65;
+  }
+  .mistake-fix {
+    font-size: 13px;
+    color: var(--text-primary);
+    background: rgba(52,168,83,0.06);
+    border-radius: 6px;
+    padding: 10px 14px;
+    border-left: 2px solid rgba(52,168,83,0.3);
+    line-height: 1.65;
+    display: flex;
+    gap: 8px;
+  }
+
+  /* === JOURNAL === */
+  .journal-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .journal-prompts { margin-bottom: 20px; }
+  .journal-prompt-label {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .prompt-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .prompt-chip {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(201,168,76,0.3);
+    font-size: 12px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: var(--transition);
+    background: transparent;
+  }
+  .prompt-chip:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .journal-editor {
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(201,168,76,0.12);
+    overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .journal-editor-header {
+    padding: 14px 20px;
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .journal-date { font-size: 12px; color: var(--text-muted); }
+  #journal-principle-select {
+    font-size: 12px;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 20px;
+    padding: 4px 10px;
+    background: transparent;
+    cursor: pointer;
+  }
+  #journal-textarea {
+    width: 100%;
+    min-height: 200px;
+    padding: 20px;
+    border: none;
+    background: transparent;
+    font-family: 'Noto Serif', serif;
+    font-size: 15px;
+    line-height: 1.85;
+    color: var(--text-primary);
+    resize: vertical;
+    outline: none;
+  }
+  .journal-entries { margin-top: 28px; }
+  .journal-entry {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 18px 22px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(201,168,76,0.10);
+    margin-bottom: 14px;
+    transition: var(--transition);
+  }
+  .journal-entry:hover { box-shadow: var(--shadow-lg); }
+  .journal-entry-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .journal-entry-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .journal-entry-date { font-size: 11px; color: var(--text-muted); }
+  .journal-entry-text {
+    font-family: 'Noto Serif', serif;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    white-space: pre-wrap;
+  }
+  .delete-btn {
+    background: none;
+    border: none;
+    color: rgba(220,53,69,0.4);
+    cursor: pointer;
+    font-size: 14px;
+    padding: 4px;
+    transition: var(--transition);
+    border-radius: 4px;
+  }
+  .delete-btn:hover { color: #C53030; background: rgba(220,53,69,0.08); }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 48px 20px;
+    color: var(--text-muted);
+  }
+  .empty-state-icon { font-size: 40px; margin-bottom: 12px; }
+  .empty-state-text { font-size: 14px; line-height: 1.6; }
+
+  /* DIVIDERS */
+  .divider {
+    height: 1px;
+    background: rgba(201,168,76,0.12);
+    margin: 24px 0;
+  }
+
+  /* HOME PAGE */
+  .home-hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 55%, #2A4570 100%);
+    border-radius: 24px;
+    padding: 52px 56px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .home-hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+  }
+  .home-hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+  }
+  .home-hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .home-hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    max-width: 520px;
+  }
+  .home-hero-subtitle {
+    font-size: 16px;
+    color: rgba(245,240,230,0.65);
+    line-height: 1.72;
+    max-width: 480px;
+    margin-bottom: 28px;
+  }
+  .home-quick-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .quick-link {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 22px 22px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(201,168,76,0.10);
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .quick-link:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: rgba(201,168,76,0.3); }
+  .quick-link-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--navy), var(--navy-mid));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .quick-link-info {}
+  .quick-link-title { font-size: 15px; font-weight: 700; color: var(--text-primary); margin-bottom: 3px; }
+  .quick-link-desc { font-size: 12px; color: var(--text-muted); }
+  .home-quote-block {
+    background: var(--navy);
+    border-radius: var(--radius);
+    padding: 28px 32px;
+    text-align: center;
+  }
+  .home-quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--gold-light);
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .home-quote-source { font-size: 12px; color: rgba(245,240,230,0.4); letter-spacing: 0.12em; text-transform: uppercase; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.25); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(201,168,76,0.5); }
+
+  /* RESPONSIVE */
+  @media (max-width: 1100px) {
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .home-quick-links { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 900px) {
+    .sidebar { transform: translateX(-270px); }
+    .main-content { margin-left: 0; padding: 24px 20px; max-width: 100%; }
+    .card-grid-2, .card-grid-3 { grid-template-columns: 1fr; }
+    .home-hero-title { font-size: 36px; }
+    .home-hero { padding: 36px 30px; }
+  }
+
+  /* TOOLTIP */
+  [title]:hover::after {
+    content: attr(title);
+    position: absolute;
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    z-index: 999;
+    margin-top: 24px;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">Bí Mật Của<br>Phan Thiên Ân</div>
+    <div class="sidebar-subtitle">Hành trình thay đổi</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Khám phá</div>
+    <div class="nav-item active" onclick="showPage('home')">
+      <span class="nav-icon">🏠</span> Trang chủ
+    </div>
+    <div class="nav-item" onclick="showPage('dashboard')">
+      <span class="nav-icon">📊</span> Tiến độ
+    </div>
+    <div class="nav-section-label">Học tập</div>
+    <div class="nav-item" onclick="showPage('principles')">
+      <span class="nav-icon">📜</span> Tờ Kinh Cốt Lõi
+      <span class="nav-badge">9</span>
+    </div>
+    <div class="nav-item" onclick="showPage('flashcards')">
+      <span class="nav-icon">🃏</span> Flashcards
+    </div>
+    <div class="nav-item" onclick="showPage('quiz')">
+      <span class="nav-icon">🎯</span> Trắc Nghiệm
+    </div>
+    <div class="nav-section-label">Hành động</div>
+    <div class="nav-item" onclick="showPage('action')">
+      <span class="nav-icon">⚡</span> Kế Hoạch Hành Động
+    </div>
+    <div class="nav-item" onclick="showPage('mistakes')">
+      <span class="nav-icon">⚠️</span> Sai Lầm Cần Tránh
+    </div>
+    <div class="nav-item" onclick="showPage('journal')">
+      <span class="nav-icon">📔</span> Nhật Ký Suy Ngẫm
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="theme-toggle" onclick="toggleTheme()">
+      <span id="theme-icon">🌙</span>
+      <span id="theme-label">Chế độ tối</span>
+    </button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main-content">
+
+  <!-- HOME -->
+  <div class="page active" id="page-home">
+    <div class="home-hero">
+      <div class="home-hero-eyebrow">Quà tặng từ Tiến Sĩ Alan Phan</div>
+      <div class="home-hero-title">Bí Mật Của Người Giàu Nhất Thế Giới</div>
+      <div class="home-hero-subtitle">9 Tờ Kinh đã giúp Phan Thiên Ân trở thành người giàu nhất thế giới — không chỉ về tiền bạc, mà còn về tình yêu, trí tuệ và tâm hồn.</div>
+      <button class="btn btn-gold" onclick="showPage('principles')">✦ Bắt đầu hành trình</button>
+    </div>
+    <div class="home-quick-links">
+      <div class="quick-link" onclick="showPage('principles')">
+        <div class="quick-link-icon">📜</div>
+        <div class="quick-link-info">
+          <div class="quick-link-title">9 Tờ Kinh Cốt Lõi</div>
+          <div class="quick-link-desc">Nguyên lý thay đổi cuộc đời</div>
+        </div>
+      </div>
+      <div class="quick-link" onclick="showPage('flashcards')">
+        <div class="quick-link-icon">🃏</div>
+        <div class="quick-link-info">
+          <div class="quick-link-title">Flashcards Ôn Tập</div>
+          <div class="quick-link-desc">Ghi nhớ sâu qua thẻ lật</div>
+        </div>
+      </div>
+      <div class="quick-link" onclick="showPage('quiz')">
+        <div class="quick-link-icon">🎯</div>
+        <div class="quick-link-info">
+          <div class="quick-link-title">Trắc Nghiệm Tình Huống</div>
+          <div class="quick-link-desc">Kiểm tra hiểu biết của bạn</div>
+        </div>
+      </div>
+      <div class="quick-link" onclick="showPage('action')">
+        <div class="quick-link-icon">⚡</div>
+        <div class="quick-link-info">
+          <div class="quick-link-title">Kế Hoạch Hành Động</div>
+          <div class="quick-link-desc">Checklist thực hành hàng ngày</div>
+        </div>
+      </div>
+      <div class="quick-link" onclick="showPage('mistakes')">
+        <div class="quick-link-icon">⚠️</div>
+        <div class="quick-link-info">
+          <div class="quick-link-title">Sai Lầm Cần Tránh</div>
+          <div class="quick-link-desc">12 lỗi phổ biến khi áp dụng</div>
+        </div>
+      </div>
+      <div class="quick-link" onclick="showPage('journal')">
+        <div class="quick-link-icon">📔</div>
+        <div class="quick-link-info">
+          <div class="quick-link-title">Nhật Ký Suy Ngẫm</div>
+          <div class="quick-link-desc">Ghi lại hành trình nội tâm</div>
+        </div>
+      </div>
+    </div>
+    <div class="home-quote-block">
+      <div class="home-quote-text">"Thất bại sẽ phải lùi bước nếu ý chí thành công của ta đủ mạnh."</div>
+      <div class="home-quote-source">— Lương Thành, Bí Mật Của Phan Thiên Ân</div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="page" id="page-dashboard">
+    <div class="page-header">
+      <div class="page-eyebrow">Tổng quan</div>
+      <div class="page-title">Tiến Độ Học Tập</div>
+      <div class="page-desc">Theo dõi hành trình khám phá và áp dụng 9 nguyên lý của bạn.</div>
+    </div>
+    <div class="dashboard-hero">
+      <h2 id="dash-greeting">Chào mừng trở lại!</h2>
+      <p id="dash-message">Mỗi ngày đọc kinh là mỗi ngày khắc sâu nguyên lý vào tiềm thức.</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num" id="stat-principles">0</div>
+        <div class="stat-label">Tờ Kinh Đã Đọc</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-checklist">0%</div>
+        <div class="stat-label">Checklist Hành Động</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-quiz">0</div>
+        <div class="stat-label">Điểm Quiz Cao Nhất</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" id="stat-journal">0</div>
+        <div class="stat-label">Trang Nhật Ký</div>
+      </div>
+    </div>
+    <div class="card">
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:16px;color:var(--text-primary)">Tiến Độ 9 Tờ Kinh</h3>
+      <div id="principles-progress-list"></div>
+    </div>
+  </div>
+
+  <!-- PRINCIPLES -->
+  <div class="page" id="page-principles">
+    <div class="page-header">
+      <div class="page-eyebrow">9 Tờ Kinh</div>
+      <div class="page-title">Nguyên Lý Cốt Lõi</div>
+      <div class="page-desc">Mỗi tờ kinh chứa một nguyên lý sống. Đọc thuộc lòng 30 ngày liên tục để nguyên lý thấm vào tiềm thức.</div>
+    </div>
+    <div id="principles-container"></div>
+  </div>
+
+  <!-- FLASHCARDS -->
+  <div class="page" id="page-flashcards">
+    <div class="page-header">
+      <div class="page-eyebrow">Ôn tập</div>
+      <div class="page-title">Flashcards</div>
+      <div class="page-desc">Lật thẻ để khám phá nguyên lý. Đánh dấu những thẻ cần ôn thêm.</div>
+    </div>
+    <div class="flashcard-controls">
+      <div class="flashcard-counter">Thẻ <span id="fc-current">1</span> / <span id="fc-total">1</span></div>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-outline btn-sm" onclick="shuffleCards()">🔀 Xáo trộn</button>
+        <button class="btn btn-outline btn-sm" onclick="resetCards()">↺ Bắt đầu lại</button>
+      </div>
+    </div>
+    <div class="fc-scene" onclick="flipCard()">
+      <div class="fc-card" id="fc-card">
+        <div class="fc-face fc-front" id="fc-front"></div>
+        <div class="fc-face fc-back" id="fc-back"></div>
+      </div>
+    </div>
+    <div class="fc-feedback-btns" id="fc-feedback" style="display:none">
+      <button class="fc-fb-btn fc-fb-known" onclick="markCard('known')">✓ Đã thuộc</button>
+      <button class="fc-fb-btn fc-fb-review" onclick="markCard('review')">↺ Ôn lại</button>
+    </div>
+    <div class="fc-nav" style="margin-top:12px">
+      <button class="fc-nav-btn" onclick="prevCard()">‹</button>
+      <div class="fc-nav-btn" onclick="flipCard()" style="width:auto;padding:0 18px;border-radius:24px;font-size:13px;font-weight:700;letter-spacing:0.05em">Lật thẻ</div>
+      <button class="fc-nav-btn" onclick="nextCard()">›</button>
+    </div>
+    <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap" id="fc-stats-bar"></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="page" id="page-quiz">
+    <div class="page-header">
+      <div class="page-eyebrow">Kiểm tra</div>
+      <div class="page-title">Trắc Nghiệm Tình Huống</div>
+      <div class="page-desc">Mỗi câu hỏi là một tình huống đời thực. Chọn phản ứng phù hợp nhất với tinh thần các Tờ Kinh.</div>
+    </div>
+    <div class="quiz-container">
+      <div id="quiz-main"></div>
+    </div>
+  </div>
+
+  <!-- ACTION -->
+  <div class="page" id="page-action">
+    <div class="page-header">
+      <div class="page-eyebrow">Thực hành</div>
+      <div class="page-title">Kế Hoạch Hành Động</div>
+      <div class="page-desc">Chuyển hóa nguyên lý thành hành động cụ thể. Tick vào các mục khi bạn hoàn thành.</div>
+    </div>
+    <div id="action-container"></div>
+  </div>
+
+  <!-- MISTAKES -->
+  <div class="page" id="page-mistakes">
+    <div class="page-header">
+      <div class="page-eyebrow">Cảnh báo</div>
+      <div class="page-title">12 Sai Lầm Cần Tránh</div>
+      <div class="page-desc">Hiểu rõ những cạm bẫy phổ biến để không đi lạc khỏi con đường đúng đắn.</div>
+    </div>
+    <div id="mistakes-container"></div>
+  </div>
+
+  <!-- JOURNAL -->
+  <div class="page" id="page-journal">
+    <div class="page-header">
+      <div class="page-eyebrow">Suy ngẫm</div>
+      <div class="page-title">Nhật Ký Nội Tâm</div>
+      <div class="page-desc">Ghi lại suy nghĩ và cảm nhận của bạn sau mỗi tờ kinh. Viết là hành động mạnh nhất để ghi khắc nguyên lý.</div>
+    </div>
+    <div class="journal-top">
+      <div style="flex:1">
+        <div class="journal-prompts">
+          <div class="journal-prompt-label">Câu hỏi gợi mở</div>
+          <div class="prompt-chips" id="prompt-chips"></div>
+        </div>
+        <div class="journal-editor">
+          <div class="journal-editor-header">
+            <div class="journal-date" id="journal-today-date"></div>
+            <select id="journal-principle-select">
+              <option value="">Chọn tờ kinh...</option>
+            </select>
+          </div>
+          <textarea id="journal-textarea" placeholder="Viết suy nghĩ của bạn tại đây...&#10;&#10;Hôm nay bạn đã áp dụng nguyên lý gì? Điều gì thay đổi trong bạn?"></textarea>
+        </div>
+        <button class="btn btn-primary" onclick="saveJournal()">💾 Lưu vào nhật ký</button>
+      </div>
+    </div>
+    <div class="divider"></div>
+    <div class="journal-entries">
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:16px;color:var(--text-primary)">Các trang đã ghi</h3>
+      <div id="journal-list"></div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<script>
+// ============================================================
+// DATA LAYER
+// ============================================================
+const PRINCIPLES = [
+  {
+    num: 1,
+    key: 'tork1',
+    title: 'Thành Công Là Một Hành Trình',
+    subtitle: 'Không phải là một chỗ đến',
+    summary: 'Thành công không nằm ở đích đến mà nằm trong từng bước đi. Sự khác biệt duy nhất giữa người thành công và thất bại chính là những thói quen họ tạo ra mỗi ngày. Hãy bắt đầu một cuộc đời mới ngay hôm nay.',
+    example: 'Thiên Ân — từ một tên tài xế nghèo — không tìm cách giàu ngay lập tức. Ông kiên nhẫn đọc từng tờ kinh 30 ngày, biến nguyên lý thành thói quen, và hành trình đó tạo nên người giàu nhất thế giới.',
+    reflection: 'Hiện tại, thói quen nào đang dẫn bạn đến thành công và thói quen nào đang kéo bạn về thất bại?',
+    action: 'Hôm nay, hãy viết ra 1 thói quen xấu bạn sẽ thay thế và 1 thói quen tốt bạn cam kết bắt đầu ngay bây giờ. Cam kết thực hiện liên tục 30 ngày.',
+    quote: '"Những thói quen tốt là chìa khóa của mọi thành công. Những thói quen xấu là cánh cửa đóng kín của thất bại."'
+  },
+  {
+    num: 2,
+    key: 'tork2',
+    title: 'Yêu Thương Từ Tận Đáy Tim',
+    subtitle: 'Bí quyết cao lớn nhất cho mọi thành công',
+    summary: 'Yêu thương là vũ khí mạnh nhất trong kinh doanh và cuộc sống. Nó mở rộng con tim người khác khi mọi lý lẽ đều thất bại. Ai sử dụng được yêu thương như một nghệ thuật, người đó chiến thắng.',
+    example: 'Khi khách hàng từ chối, phê phán hay tấn công — thay vì phản công, hãy đón nhận bằng yêu thương thật sự. Tia nắng yêu thương sẽ làm tan chảy những tảng đá lạnh lẽo nhất.',
+    reflection: 'Trong tuần qua, bạn đã thực sự yêu thương ai — không phải vì lợi ích mà vì tấm lòng thật? Cảm giác đó như thế nào?',
+    action: 'Hôm nay, tìm một người bạn thường xuyên phê phán hoặc khó chịu và thực hành một hành động yêu thương thật sự với họ: lời khen chân thành, sự lắng nghe không phán xét.',
+    quote: '"Với yêu thương, dù yếu kém về mọi phương diện, tôi cũng sẽ thành công."'
+  },
+  {
+    num: 3,
+    key: 'tork3',
+    title: 'Kiên Trì Theo Đuổi Mục Tiêu',
+    subtitle: 'Cho đến khi thành công',
+    summary: 'Thành công đợi ở cuối hành trình, không ở điểm xuất phát. Mỗi thất bại là một bước gần hơn đến thành công. Người chiến thắng không phải người không vấp ngã mà là người luôn đứng dậy thêm một lần nữa.',
+    example: 'Thiên Ân thất bại trong chuyến bán thuốc đầu tiên — bị từ chối, bị đuổi, không bán được gì. Nhưng ông không bỏ cuộc. Chính thất bại đó mở ra cánh cửa định mệnh thay đổi cả cuộc đời.',
+    reflection: 'Có mục tiêu nào bạn đã bỏ cuộc quá sớm không? Nếu bạn kiên trì thêm một bước nữa, điều gì có thể xảy ra?',
+    action: 'Chọn một mục tiêu bạn đang trì hoãn. Cam kết thực hiện chỉ 1 bước nhỏ ngay hôm nay — dù nhỏ đến đâu. Rồi ngày mai thêm 1 bước nữa.',
+    quote: '"Tôi sẽ không bao giờ biết là tôi có đến gần thành công ra sao, nếu tôi không tiếp tục bước đến chỗ quẹo."'
+  },
+  {
+    num: 4,
+    key: 'tork4',
+    title: 'Tôi Là Một Sáng Tạo Nhiệm Mầu',
+    subtitle: 'Độc nhất và vô giá',
+    summary: 'Không ai trên thế giới này giống bạn. Cái đặc thù đó chính là giá trị lớn nhất của bạn. Đừng bắt chước người khác — hãy phô bày và rao bán cái duy nhất mà chỉ bạn mới có.',
+    example: 'Khi bán hàng, đừng cạnh tranh bằng cách làm y như đối thủ. Tìm ra điểm khác biệt của bạn — cách tiếp cận, phong cách, giá trị cốt lõi — và làm nổi bật nó.',
+    reflection: 'Điều gì khiến bạn khác biệt với tất cả mọi người? Tài năng, cách nhìn hay phong cách nào là của riêng bạn mà người khác không có?',
+    action: 'Viết ra 3 điểm độc đáo của bản thân mà bạn chưa tận dụng hết. Hôm nay, hãy áp dụng ít nhất 1 điểm đó vào công việc hoặc giao tiếp.',
+    quote: '"Tôi sẽ không bao giờ cố gắng để bắt chước người khác. Tôi sẽ phô bày cái khác biệt, cái đặc thù của tôi trên thị trường."'
+  },
+  {
+    num: 5,
+    key: 'tork5',
+    title: 'Sống Như Ngày Cuối Cùng',
+    subtitle: 'Mỗi ngày là một thiên thu',
+    summary: 'Thời gian không thể cất trữ hay lấy lại. Sống trọn vẹn từng giây phút này chính là tôn trọng món quà sự sống. Đừng hoang phí ngày hôm nay vì ngày mai chưa chắc đến.',
+    example: 'Hôm nay hãy hôn người thân yêu thật nồng nàn, chơi với con cái hết lòng, giúp bạn bè không do dự — bởi ngày mai có thể là quá muộn.',
+    reflection: 'Nếu đây thực sự là ngày cuối cùng của bạn, bạn sẽ dành nó cho điều gì? Tại sao bạn chưa làm điều đó ngay hôm nay?',
+    action: 'Làm ngay 1 điều bạn luôn trì hoãn vì "để mai". Gọi điện cho người thân, viết lời cảm ơn, hay bắt đầu dự án bạn mơ ước.',
+    quote: '"Ngày hôm nay là tất cả những gì tôi đang có và những giờ phút này là tất cả một thiên thu thực sự trước mắt tôi."'
+  },
+  {
+    num: 6,
+    key: 'tork6',
+    title: 'Làm Chủ Mọi Cảm Xúc',
+    subtitle: 'Định mệnh do tôi chọn',
+    summary: 'Cảm xúc như thủy triều — lên rồi xuống. Người yếu để cảm xúc điều khiển hành động; người mạnh dùng hành động điều khiển cảm xúc. Hãy tự tạo ra "thời tiết" nội tâm của mình.',
+    example: 'Khi cảm thấy sợ hãi → hãy lao đầu đi tới. Khi cảm thấy buồn bã → hãy cười nhạo. Khi cảm thấy do dự → hãy nâng cao giọng nói. Hành động đúng sẽ kéo cảm xúc theo.',
+    reflection: 'Cảm xúc nào thường xuyên cản trở bạn nhất — sợ hãi, nghi ngờ, hay tự ti? Bạn đã phản ứng với nó như thế nào?',
+    action: 'Áp dụng công thức ngược: khi buồn → hát to; khi sợ → hành động ngay; khi chán nản → nhớ lại thành công cũ. Thực hành 1 lần hôm nay.',
+    quote: '"Yếu là những kẻ để suy tưởng chi phối hành động, mạnh là những người dùng hành động để chi phối suy tưởng."'
+  },
+  {
+    num: 7,
+    key: 'tork7',
+    title: 'Cười Với Thế Gian',
+    subtitle: 'Tiếng cười là chìa khóa hạnh phúc',
+    summary: 'Chỉ con người mới có khả năng cười. Tiếng cười chữa lành, kết nối và mở cửa thành công. Bốn chữ thần kỳ để vượt qua mọi khó khăn: "Rồi cũng qua đi."',
+    example: 'Trong đàm phán gay go, một nụ cười thật sự — không giả tạo — có thể phá vỡ mọi rào cản tốt hơn bất kỳ lý lẽ nào. Những người thành công nhất luôn mang đến sự vui vẻ cho không gian họ bước vào.',
+    reflection: '"Rồi cũng qua đi" — áp dụng câu này vào điều đang làm bạn lo lắng nhất hiện nay. Cảm giác đó thay đổi không?',
+    action: 'Hôm nay, tìm điều gì đó thật sự đáng cười trong một tình huống bực bội. Thực hành cười với chính mình trước gương mỗi sáng.',
+    quote: '"Tôi chỉ thực sự thành công khi tôi có hạnh phúc và có tiếng cười."'
+  },
+  {
+    num: 8,
+    key: 'tork8',
+    title: 'Gia Tăng Giá Trị Gấp Trăm Lần',
+    subtitle: 'Từ hạt thóc đến cánh đồng',
+    summary: 'Bạn như một hạt thóc — có khả năng nhân lên hàng ngàn lần. Đặt mục tiêu thật cao, nói rõ mục tiêu đó ra thế gian, rồi không có lựa chọn nào khác ngoài việc thực hiện.',
+    example: 'Đừng đặt mục tiêu tăng 10% doanh số — hãy đặt mục tiêu gấp đôi hoặc gấp ba. Khi nhắm về phía mặt trăng, dù không đến được bạn vẫn bắt được một ngôi sao.',
+    reflection: 'Mục tiêu hiện tại của bạn có đủ lớn để kéo bạn ra khỏi vùng thoải mái không? Nó có đáng để bạn đặt cược toàn bộ tâm huyết không?',
+    action: 'Viết ra 1 mục tiêu lớn hơn gấp 10 lần mục tiêu hiện tại của bạn. Chia sẻ nó với ít nhất 1 người và bắt đầu lên kế hoạch hành động ngay hôm nay.',
+    quote: '"Tôi thà hướng mục tiêu tôi về phía mặt trăng để bắn được một con Đại Bàng, hơn là nhắm con Đại Bàng rồi bắn phải một bụi cây."'
+  },
+  {
+    num: 9,
+    key: 'tork9',
+    title: 'Hành Động Ngay Bây Giờ',
+    subtitle: 'Giấc mộng không có hành động là vô nghĩa',
+    summary: 'Tất cả kế hoạch, mục tiêu, giấc mơ đều vô giá trị nếu không có hành động. Không có bản đồ nào chuyên chở bạn đi dù chính xác đến đâu. Chỉ có hành động ngay bây giờ mới tạo ra thực tại.',
+    example: 'Kẻ thua cuộc luôn chờ "thời điểm hoàn hảo". Người thành công hành động ngay cả khi chưa sẵn sàng. Khi đói — con sư tử ăn, không ngồi lên kế hoạch đi săn.',
+    reflection: 'Điều gì đang ngăn bạn hành động ngay bây giờ? Sợ hãi, do dự hay chờ đợi thêm thông tin? Thử hành động ngay 1 điều nhỏ.',
+    action: 'Chọn 1 việc bạn đã trì hoãn lâu nhất. Đặt hẹn giờ 25 phút. Bắt đầu làm ngay — không suy nghĩ thêm. Khi chuông kêu, bạn đã thắng sự trì hoãn.',
+    quote: '"Bây giờ là tất cả những gì tôi đang có. Ngày mai là ngày làm việc của những kẻ lười biếng."'
+  }
+];
+
+const FLASHCARDS = [
+  { front: '"Hạt thóc phải chọn: thức ăn cho gia súc, bột bánh ngọt, hay giống cho ngàn cây lúa. Bạn chọn gì?"', principle: 'Tờ Kinh 8: Gia Tăng Giá Trị', back: 'Nguyên lý gia tăng giá trị gấp trăm lần: Bạn có quyền lựa chọn trở thành phiên bản vĩ đại nhất của mình. Đừng để hoàn cảnh định hình bạn — hãy chủ động phát huy hết tiềm năng, đặt mục tiêu cao và thực hiện không ngừng nghỉ.' },
+  { front: 'Bạn liên tục gõ cửa khách hàng và liên tục bị từ chối. Điều gì giúp bạn tiếp tục?', principle: 'Tờ Kinh 3: Kiên Trì', back: 'Mỗi lần từ chối là mỗi lần xác suất thành công tăng lên. Thành công đợi ở khúc quanh tiếp theo. Bạn không bao giờ biết mình đang ở bước thứ 9.999 trên con đường 10.000 bước.' },
+  { front: '"Rồi cũng qua đi" — bốn chữ thần kỳ khi nào nên dùng?', principle: 'Tờ Kinh 7: Cười Với Thế Gian', back: 'Dùng khi buồn ("rồi cũng qua đi"), khi vui ("cũng đừng quá say"), khi nghèo ("rồi sẽ qua"), khi giàu ("đừng quên kẻ đói"). Đây là neo điểm giữ tâm hồn thăng bằng trước mọi cực đoan của cuộc đời.' },
+  { front: 'Buổi sáng thức dậy, tâm trạng tệ, không muốn làm gì. Bạn làm theo Tờ Kinh 6?', principle: 'Tờ Kinh 6: Làm Chủ Cảm Xúc', back: 'Dùng hành động ngược chiều: hát ca khi cô đơn, cười nhạo khi buồn, gia tăng hiệu năng khi ốm mệt, lao đầu đi tới khi sợ hãi. Hành động đúng kéo cảm xúc theo sau.' },
+  { front: 'Tại sao Thiên Ân cho không 1.000 hộp thuốc cho người Lào không quen biết?', principle: 'Tờ Kinh 2: Yêu Thương', back: 'Đây là biểu hiện tự nhiên của yêu thương thật sự — không tính toán, không điều kiện. Chính hành động đó đã tạo ra "dấu hiệu siêu hình" mà Lương Thành và Thiên Ân đều chờ đợi. Yêu thương cho đi luôn nhận về nhiều hơn.' },
+  { front: 'Sự khác biệt duy nhất giữa người thành công và người thất bại là gì?', principle: 'Tờ Kinh 1: Thành Công Là Hành Trình', back: 'Chính là sự khác biệt trong những THÓI QUEN của họ. Người thành công tạo và duy trì thói quen tốt — đọc sách, học hỏi, kiên trì, yêu thương. Người thất bại tích lũy thói quen xấu từ ngày này qua ngày khác.' },
+  { front: 'Bạn được khen ngợi rất nhiều và bắt đầu thấy mình vô địch. Tờ Kinh 6 dạy gì?', principle: 'Tờ Kinh 6: Làm Chủ Cảm Xúc', back: '"Nếu tôi quá tự tin, tôi sẽ nhớ lại những lầm lỗi. Nếu tôi thấy quá mạnh, tôi sẽ che mặt trời. Nếu tôi đạt đến giàu sang, tôi sẽ nhớ đến đứa trẻ đói ăn." Cảnh giác với những cực điểm dương cũng nguy hiểm như cực điểm âm.' },
+  { front: '"Không có bản đồ nào, dù chính xác đến từng phân, có thể chuyên chở chủ nó đi xa một milimet" — ý nghĩa là gì?', principle: 'Tờ Kinh 9: Hành Động Ngay Bây Giờ', back: 'Kế hoạch, mục tiêu, kiến thức đều vô nghĩa nếu không có hành động. Chỉ hành động mới tạo ra thực tại. Người thành công không hoàn hảo nhất mà là người hành động nhiều nhất.' },
+  { front: 'Tại sao Lương Thành không cho Thiên Ân số tiền lớn khi trao tờ kinh?', principle: 'Tờ Kinh 8: Gia Tăng Giá Trị', back: '"Làm như vậy sẽ chỉ làm hư hỏng mày. Mày phải trở thành người mại bản thành công do nơi cố gắng của mày, không phải do đâu khác." Giá trị thật phải được tạo ra từ nội lực — không phải từ của thừa kế hay may mắn.' },
+  { front: 'Hành trình 60 năm của Phan Thiên Ân dạy bài học gì về định nghĩa "giàu có" thật sự?', principle: 'Tờ Kinh 1: Thành Công Là Hành Trình', back: '"Cái giàu thực sự là sự sung mãn về sức khỏe, về tình yêu, về nhiệt tình, về kiên nhẫn, về cá tính, về đạo đức." Tiền bạc chỉ là một con số; sự giàu có thật nằm ở chất lượng toàn diện của cuộc sống.' },
+  { front: 'Lời cầu nguyện trong Tờ Kinh 10 khác gì với cầu nguyện thông thường?', principle: 'Tờ Kinh 10: Cầu Nguyện Và Hướng Dẫn', back: '"Tôi sẽ không bao giờ cầu nguyện để tìm kiếm vật chất tư hữu." Cầu nguyện đúng là xin được HƯỚNG DẪN — cách thức, con đường — chứ không xin kết quả. Người cầu nguyện đúng không nhờ ơn trên làm thay, mà học cách tự mình làm được.' },
+  { front: 'Con chim sẻ bay qua chấn song nhỏ dạy Thiên Ân bài học gì?', principle: 'Tờ Kinh 3: Kiên Trì', back: 'Khi ý chí đủ mạnh, những rào cản tưởng chừng không thể vượt qua đều sẽ có cách. "Thất bại sẽ phải lùi bước nếu ý chí thành công của ta đủ mạnh." Thiên nhiên luôn tìm ra lối đi — và bạn cũng vậy.' }
+];
+
+const QUIZ_QUESTIONS = [
+  {
+    question: 'Bạn vừa thất bại trong một dự án quan trọng sau 6 tháng cố gắng. Theo tinh thần Tờ Kinh 3, bạn nên làm gì?',
+    options: ['Nghỉ ngơi vài tuần để lấy lại sức', 'Phân tích bài học, đứng dậy và bước thêm một bước nữa ngay hôm nay', 'Tìm người cố vấn giúp đỡ trước khi tiếp tục', 'Xem lại mục tiêu có thực tế không trước khi cố thêm'],
+    correct: 1,
+    explanation: 'Kiên trì không có nghĩa là không suy nghĩ — mà là không bỏ cuộc. "Khi con cá chưa đến, thuyền vẫn phải đi." Bước thêm một bước ngay hôm nay quan trọng hơn bất kỳ kế hoạch nào.',
+    principle: 'Tờ Kinh 3'
+  },
+  {
+    question: 'Khách hàng giận dữ, phê phán sản phẩm của bạn trước mặt nhiều người. Theo Tờ Kinh 2, bạn phản ứng thế nào?',
+    options: ['Bình tĩnh giải thích và phản bác lý lẽ của họ', 'Im lặng và cười nhạo vào trong', 'Lắng nghe với tấm lòng yêu thương thật sự, ghi nhận phê phán và cảm ơn họ', 'Xin lỗi và giảm giá để xoa dịu'],
+    correct: 2,
+    explanation: '"Họ có thể phản pháo lý luận của tôi... nhưng với yêu thương, tôi sẽ làm mềm yếu tất cả mọi con tim." Yêu thương thật sự — không phải giả tạo — là vũ khí mạnh nhất.',
+    principle: 'Tờ Kinh 2'
+  },
+  {
+    question: 'Sáng dậy, bạn cảm thấy chán nản, không muốn làm gì. Theo Tờ Kinh 6, bạn xử lý cảm xúc này như thế nào?',
+    options: ['Cho phép bản thân nghỉ một ngày để tái tạo năng lượng', 'Ép buộc bản thân làm việc dù không muốn', 'Dùng hành động ngược chiều: gia tăng hiệu năng khi ốm mệt; lao đầu đi tới khi sợ hãi', 'Chia sẻ cảm xúc với bạn bè để được an ủi'],
+    correct: 2,
+    explanation: '"Yếu là những kẻ để suy tưởng chi phối hành động, mạnh là những người dùng hành động để chi phối suy tưởng." Hành động đúng kéo cảm xúc theo sau.',
+    principle: 'Tờ Kinh 6'
+  },
+  {
+    question: 'Bạn vừa đạt một thành công lớn và mọi người khen ngợi rất nhiều. Theo Tờ Kinh 6, bạn nên cẩn thận điều gì?',
+    options: ['Tận hưởng thành công và chia sẻ niềm vui với mọi người', 'Nhớ đến những người đã giúp đỡ bạn', 'Cảnh giác với sự tự mãn: nhớ lại những lầm lỗi và nhìn về mục tiêu lớn hơn', 'Đặt mục tiêu mới ngay lập tức để duy trì đà phát triển'],
+    correct: 2,
+    explanation: '"Nếu tôi quá tự tin, tôi sẽ nhớ lại những lầm lỗi. Nếu tôi thấy khả năng mình vô địch, tôi sẽ nhìn lên những ngôi sao của vũ trụ." Thành công cũng là một cạm bẫy nếu tạo ra sự tự mãn.',
+    principle: 'Tờ Kinh 6'
+  },
+  {
+    question: 'Bạn có một kế hoạch kinh doanh rất chi tiết nhưng vẫn chưa bắt đầu vì "chưa sẵn sàng". Tờ Kinh 9 nói gì?',
+    options: ['Hoàn thiện kế hoạch thêm trước khi ra tay', 'Tìm đối tác để chia sẻ rủi ro', '"Không có bản đồ nào có thể chuyên chở bạn đi xa một milimet" — hành động ngay bây giờ', 'Học thêm kiến thức để tự tin hơn'],
+    correct: 2,
+    explanation: '"Những giấc mộng của tôi sẽ là vô nghĩa, những kế hoạch của tôi sẽ là cát bụi... nếu tôi không theo đuổi chúng bằng hành động." Chỉ có hành động mới tạo ra thực tại.',
+    principle: 'Tờ Kinh 9'
+  },
+  {
+    question: 'Đối thủ của bạn đang làm một thứ rất thành công. Theo Tờ Kinh 4, bạn nên phản ứng thế nào?',
+    options: ['Nghiên cứu và áp dụng chiến lược tương tự', 'Tìm cách làm tốt hơn đối thủ về cùng hướng đó', 'Tìm ra điểm đặc thù riêng của mình và phô bày điều đó thay vì bắt chước', 'Hợp tác với đối thủ để cùng mạnh hơn'],
+    correct: 2,
+    explanation: '"Tôi sẽ không bao giờ cố gắng để bắt chước người khác. Tôi sẽ phô bày cái khác biệt, cái đặc thù của tôi trên thị trường." Sự độc đáo là vũ khí cạnh tranh không thể sao chép.',
+    principle: 'Tờ Kinh 4'
+  },
+  {
+    question: 'Bạn đang làm việc rất bận rộn và bỏ lỡ nhiều buổi tối chơi với con. Theo Tờ Kinh 5, điều này phản ánh điều gì?',
+    options: ['Hy sinh ngắn hạn cần thiết để đảm bảo tương lai gia đình', 'Mất cân bằng — hôm nay chơi với con là không thể chờ đến mai', 'Cần ưu tiên công việc trong giai đoạn này', 'Cần tìm cách cân bằng dần dần theo thời gian'],
+    correct: 1,
+    explanation: '"Hôm nay tôi sẽ chơi đùa với con cái tôi, vì ngày mai chúng sẽ đi xa và tôi sẽ không còn chúng." Thời gian với người thân không thể hoàn trả. Ngày hôm nay không bao giờ trở lại.',
+    principle: 'Tờ Kinh 5'
+  },
+  {
+    question: 'Tại sao Thiên Ân sau khi thành công lại bán hết tài sản và phân phát cho mọi người?',
+    options: ['Ông muốn tránh thuế thừa kế', 'Ông đã thực hiện lời hứa 30% trao tặng từ ngày đầu và hiểu rằng của cải không cần thiết khi ông đã giàu đủ mọi mặt', 'Ông muốn tìm người kế thừa xứng đáng', 'Ông cảm thấy mệt mỏi với việc quản lý tài sản'],
+    correct: 1,
+    explanation: 'Phan Thiên Ân hiểu "cái giàu thực sự là sự sung mãn về sức khỏe, tình yêu, nhiệt tình, cá tính, đạo đức." Khi đã đạt giàu thật sự, của cải chỉ là con số. Cho đi là hoàn thành vòng tròn ý nghĩa sống.',
+    principle: 'Tổng quan'
+  },
+  {
+    question: 'Bạn đang đọc Tờ Kinh mỗi ngày nhưng không thấy cuộc sống thay đổi sau 2 tuần. Điều gì đang xảy ra?',
+    options: ['Tờ kinh không phù hợp với bạn', 'Bạn cần đọc nhiều nguyên lý hơn', 'Cần đủ 30 ngày liên tục để nguyên lý thấm vào tiềm thức và trở thành thói quen', 'Bạn cần kết hợp thêm các phương pháp khác'],
+    correct: 2,
+    explanation: '"Tôi sẽ đọc mỗi tờ kinh liên tục trong ba mươi ngày. Tiềm thức sẽ hấp thụ những dòng chữ và mỗi ngày gia tăng sinh lực." 30 ngày là điều kiện tối thiểu để một nguyên lý trở thành thói quen.',
+    principle: 'Tờ Kinh 1'
+  },
+  {
+    question: 'Văn Khắp — người được nhận tờ kinh cuối cùng — được chọn vì lý do gì?',
+    options: ['Vì ông ấy giàu có và có ảnh hưởng xã hội', 'Vì ông ấy là người Lào — quê hương của chuyến đi đầu tiên của Thiên Ân', 'Vì ông ấy có hoài bão không vì lợi ích cá nhân mà muốn giúp cả dân tộc thoát nghèo bằng cách chia sẻ kiến thức', 'Vì ông ấy là người duy nhất tìm đến Thiên Ân hỏi về bí mật thành công'],
+    correct: 2,
+    explanation: 'Văn Khắp muốn in sách để mọi người học cách làm giàu — không vì tiền bạc mà vì yêu dân tộc. Đây chính là "dấu hiệu siêu hình" mà Thiên Ân đợi: người thứ ba sẽ chia sẻ nguyên lý với toàn thiên hạ.',
+    principle: 'Tổng quan'
+  }
+];
+
+const ACTIONS = {
+  quickActions: [
+    { id: 'qa1', title: 'Đọc 1 Tờ Kinh sáng nay (5 phút)', desc: 'Đọc to thành tiếng sau khi thức dậy. Để ý từng từ, từng câu.' },
+    { id: 'qa2', title: 'Viết 1 thói quen xấu muốn thay thế', desc: 'Cụ thể, rõ ràng. "Tôi sẽ không... thay vào đó tôi sẽ..."' },
+    { id: 'qa3', title: 'Thực hành yêu thương không điều kiện', desc: 'Khen ngợi thật lòng hoặc lắng nghe ai đó hết lòng trong hôm nay.' },
+    { id: 'qa4', title: 'Gọi điện hoặc nhắn tin cho người thân', desc: 'Sống như ngày cuối cùng — đừng để "mai" mới nói lời yêu thương.' },
+  ],
+  habits: [
+    { id: 'h1', title: 'Đọc Tờ Kinh 3 lần/ngày — 30 ngày liên tục', desc: 'Sáng khi thức dậy (im lặng), sau bữa trưa (im lặng), tối trước khi ngủ (đọc to).' },
+    { id: 'h2', title: 'Ghi nhật ký suy ngẫm tối thứ 6 hàng tuần', desc: 'Nguyên lý nào đã áp dụng? Kết quả ra sao? Tuần tới làm gì tốt hơn?' },
+    { id: 'h3', title: 'Trao tặng giá trị mỗi ngày (không vì lợi)', desc: 'Chia sẻ kiến thức, giúp đỡ ai đó, hoặc cho đi thứ gì đó có giá trị.' },
+  ],
+  ifThen: [
+    { id: 'it1', condition: 'Khi tôi cảm thấy muốn bỏ cuộc', action: 'Tôi sẽ nhớ lại: "Thất bại sẽ phải lùi bước nếu ý chí thành công của ta đủ mạnh" và bước thêm 1 bước nhỏ ngay lập tức.' },
+    { id: 'it2', condition: 'Khi tôi thức dậy cảm thấy chán nản', action: 'Tôi sẽ đọc to Tờ Kinh số 6 và làm ngay 1 hành động tích cực — pha cà phê, tập thể dục, hay gọi điện cho người thân.' },
+    { id: 'it3', condition: 'Khi ai đó phê phán hoặc tấn công tôi', action: 'Tôi sẽ hít thở sâu và thực hành yêu thương thật sự: lắng nghe, ghi nhận, và tìm điều tích cực trong lời phê phán đó.' },
+    { id: 'it4', condition: 'Khi tôi trì hoãn một nhiệm vụ quan trọng', action: 'Tôi sẽ đặt hẹn 25 phút và bắt đầu ngay — "Hành động ngay bây giờ" — không suy nghĩ thêm.' },
+  ],
+  avoid: [
+    'Tránh đọc tờ kinh một cách cơ học, hời hợt mà không suy nghĩ về ý nghĩa từng câu chữ.',
+    'Tránh áp dụng nguyên lý chỉ khi thuận tiện — thực hành phải nhất quán kể cả khi khó khăn nhất.',
+    'Tránh khoe khoang về kiến thức mà không thực hành. Lời nói không bằng hành động.',
+  ]
+};
+
+const MISTAKES = [
+  { title: 'Đọc để "biết", không đọc để "nhập tâm"', example: 'Đọc tờ kinh một lần, gật đầu "hay quá", rồi bỏ qua tiếp tục cuộc sống như cũ.', fix: 'Đọc đủ 30 ngày liên tục, mỗi ngày 3 lần. Chỉ khi nguyên lý thấm vào tiềm thức mới có tác dụng thực sự.' },
+  { title: 'Tưởng "yêu thương" là yếu đuối trong kinh doanh', example: 'Nghĩ rằng tốt bụng và yêu thương sẽ bị lợi dụng, nên giữ thái độ cứng rắn, lạnh lùng.', fix: 'Yêu thương là vũ khí mạnh nhất mở con tim người khác. Nó không loại trừ sự cứng rắn — mà bổ sung cho nó bằng sức mạnh từ bên trong.' },
+  { title: 'Đặt mục tiêu quá thấp vì sợ thất bại', example: '"Tôi chỉ cần kiếm thêm 20% thu nhập là ổn" — trong khi tiềm năng có thể là gấp đôi hoặc nhiều hơn.', fix: 'Nhắm về phía mặt trăng — dù không đến được bạn vẫn đến gần hơn rất nhiều so với nhắm vào bụi cây.' },
+  { title: 'Để cảm xúc tiêu cực kéo dài không can thiệp', example: 'Khi buồn, bạn để nỗi buồn đó ngấm sâu, không làm gì để thay đổi — rồi nó ảnh hưởng cả ngày làm việc.', fix: 'Cảm xúc là thủy triều — lên rồi phải xuống. Dùng hành động ngược chiều ngay lập tức để "tạo thời tiết" mới.' },
+  { title: 'Bỏ cuộc ngay trước khúc quanh thành công', example: 'Gần đạt được mục tiêu nhưng gặp một khó khăn cuối cùng và quyết định dừng lại.', fix: '"Thành công chỉ đợi ở khúc quanh sắp tới." Mỗi lần thất bại là mỗi lần xác suất thành công ở lần tiếp theo cao hơn.' },
+  { title: 'Hoang phí thời gian vì nghĩ còn nhiều thời gian', example: 'Trì hoãn cuộc gọi quan trọng, lời nói yêu thương, hay bắt đầu dự án vì "mai cũng được".', fix: '"Ngày hôm nay là tất cả những gì tôi đang có." Hành động quan trọng phải làm ngay hôm nay — ngày mai có thể không đến.' },
+  { title: 'Bắt chước người khác thay vì phát huy cái độc đáo', example: 'Copy y nguyên mô hình kinh doanh của đối thủ thành công, kết quả chỉ là bản sao mờ nhạt.', fix: '"Cái gì hiếm có đều trở thành vô giá." Tìm và phô bày điểm độc đáo chỉ bạn mới có — đó mới là vũ khí cạnh tranh thực sự.' },
+  { title: 'Nhầm lẫn "cầu nguyện" là xin được cho kết quả', example: 'Cầu nguyện cho trúng thầu, cho khỏe mạnh, cho giàu có... rồi chờ đợi mà không hành động.', fix: '"Lời cầu nguyện của tôi không bao giờ là van xin để được giúp đỡ mà van xin để được hướng dẫn." Xin cách thức, không xin kết quả.' },
+  { title: 'Không kết hợp giữa đời sống vật chất và tinh thần', example: 'Chỉ theo đuổi tiền bạc mà bỏ qua sức khỏe, gia đình, và sự phát triển tâm hồn.', fix: '"Cái giàu thực sự là sự sung mãn về sức khỏe, tình yêu, nhiệt tình, cá tính, đạo đức." Mất cân bằng là thất bại ở cấp độ sâu hơn.' },
+  { title: 'Để nỗi cô đơn dẫn đến những quyết định sai lầm', example: 'Khi ở xa gia đình, bạn bè, bắt đầu mất phương hướng, đưa ra những lựa chọn mâu thuẫn với giá trị của mình.', fix: '"Những phút cô đơn này sẽ đem đến cho mày bao nhiêu là cám dỗ." Chuẩn bị tâm lý trước — giữ vững giá trị ngay cả khi không ai nhìn.' },
+  { title: 'Tự mãn sau thành công, mất đi khát vọng cải thiện', example: 'Đạt được mục tiêu lớn rồi ngủ quên trên chiến thắng, không còn đặt mục tiêu mới hay học hỏi.', fix: '"Tôi sẽ không để thành công ngày hôm qua ru ngủ tôi trong lười biếng." Thành công là điểm khởi đầu của thử thách tiếp theo.' },
+  { title: 'Đọc kinh mà không kết hợp với hành động thực tế', example: 'Thuộc lòng 9 tờ kinh nhưng chưa áp dụng một nguyên lý nào vào công việc hay cuộc sống hàng ngày.', fix: '"Tất cả sẽ không có một giá trị gì nếu tôi không theo đuổi chúng bằng hành động." Kiến thức không hành động chỉ là ảo tưởng.' }
+];
+
+const JOURNAL_PROMPTS = [
+  'Hôm nay tôi đã áp dụng nguyên lý nào?',
+  'Điều gì thay đổi trong tôi sau khi đọc tờ kinh?',
+  'Thói quen nào tôi đang xây dựng?',
+  'Tôi đã cho đi điều gì hôm nay?',
+  'Thất bại nào dạy tôi bài học quý giá?',
+  'Điều tôi biết ơn hôm nay là gì?',
+  'Hành động nhỏ nào tôi sẽ làm ngay?',
+  'Tôi đang trốn tránh điều gì cần phải đối mặt?'
+];
+
+// ============================================================
+// STATE MANAGEMENT
+// ============================================================
+let state = {
+  theme: 'light',
+  principlesRead: {},
+  checklistItems: {},
+  quizBestScore: 0,
+  journalEntries: [],
+  flashcardProgress: {},
+  currentPage: 'home'
+};
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem('bmat_state_v2');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      state = Object.assign(state, parsed);
+    }
+  } catch(e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('bmat_state_v2', JSON.stringify(state));
+  } catch(e) {}
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const page = document.getElementById('page-' + pageId);
+  if (page) page.classList.add('active');
+  const navItem = document.querySelector(`.nav-item[onclick="showPage('${pageId}')"]`);
+  if (navItem) navItem.classList.add('active');
+  state.currentPage = pageId;
+  if (pageId === 'dashboard') updateDashboard();
+  if (pageId === 'quiz' && !quizInitialized) initQuiz();
+  if (pageId === 'flashcards') updateFlashcard();
+  saveState();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============================================================
+// THEME
+// ============================================================
+function toggleTheme() {
+  state.theme = state.theme === 'light' ? 'dark' : 'light';
+  applyTheme();
+  saveState();
+}
+
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', state.theme);
+  document.getElementById('theme-icon').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+  document.getElementById('theme-label').textContent = state.theme === 'dark' ? 'Chế độ sáng' : 'Chế độ tối';
+}
+
+// ============================================================
+// RENDER PRINCIPLES
+// ============================================================
+function renderPrinciples() {
+  const container = document.getElementById('principles-container');
+  container.innerHTML = PRINCIPLES.map(p => `
+    <div class="principle-card" id="pcard-${p.key}">
+      <div class="principle-header">
+        <div class="principle-num">Tờ Kinh Số ${p.num}</div>
+        <div class="principle-title">${p.title}</div>
+      </div>
+      <div class="principle-body">
+        <div class="principle-summary">${p.summary}</div>
+        <div class="principle-expanded ${state.principlesRead[p.key] ? 'open' : ''}" id="expand-${p.key}">
+          <div class="principle-section">
+            <div class="principle-section-title">📚 Ví Dụ Thực Tế</div>
+            <div class="principle-section-text">${p.example}</div>
+          </div>
+          <div class="principle-section">
+            <div class="principle-section-title">🤔 Câu Hỏi Suy Ngẫm</div>
+            <div class="principle-section-text" style="font-style:italic;color:var(--gold)">${p.reflection}</div>
+          </div>
+          <div class="principle-action-box">
+            <div style="font-size:11px;color:var(--gold);font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:6px">⚡ Hành Động Ngay Hôm Nay</div>
+            ${p.action}
+          </div>
+          <div class="principle-quote">${p.quote}</div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px">
+          <button class="expand-btn" id="ebtn-${p.key}" onclick="togglePrinciple('${p.key}')">
+            ${state.principlesRead[p.key] ? '↑ Thu gọn' : '↓ Khám phá nguyên lý'}
+          </button>
+          ${state.principlesRead[p.key] ? `<span class="badge badge-green">✓ Đã đọc</span>` : ''}
+        </div>
+      </div>
+    </div>
+  `).join('<div style="height:20px"></div>');
+}
+
+function togglePrinciple(key) {
+  const expEl = document.getElementById('expand-' + key);
+  const btnEl = document.getElementById('ebtn-' + key);
+  const isOpen = expEl.classList.contains('open');
+  if (!isOpen) {
+    expEl.classList.add('open');
+    btnEl.textContent = '↑ Thu gọn';
+    if (!state.principlesRead[key]) {
+      state.principlesRead[key] = true;
+      saveState();
+      renderPrinciples();
+      return;
+    }
+  } else {
+    expEl.classList.remove('open');
+    btnEl.textContent = '↓ Khám phá nguyên lý';
+  }
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function updateDashboard() {
+  const principlesCount = Object.keys(state.principlesRead).length;
+  const checklistCount = Object.keys(state.checklistItems).length;
+  const totalChecklist = ACTIONS.quickActions.length + ACTIONS.habits.length;
+  const checkedCount = Object.values(state.checklistItems).filter(v => v).length;
+  const checklistPct = totalChecklist > 0 ? Math.round(checkedCount / totalChecklist * 100) : 0;
+
+  document.getElementById('stat-principles').textContent = principlesCount + '/9';
+  document.getElementById('stat-checklist').textContent = checklistPct + '%';
+  document.getElementById('stat-quiz').textContent = state.quizBestScore + '/10';
+  document.getElementById('stat-journal').textContent = state.journalEntries.length;
+
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Chào buổi sáng!' : hour < 18 ? 'Chào buổi chiều!' : 'Chào buổi tối!';
+  document.getElementById('dash-greeting').textContent = greeting;
+
+  const msgs = [
+    'Mỗi ngày đọc kinh là mỗi ngày khắc sâu nguyên lý vào tiềm thức.',
+    '"Ngày hôm nay, tôi bắt đầu một cuộc đời mới."',
+    '"Thất bại sẽ phải lùi bước nếu ý chí thành công của ta đủ mạnh."',
+    '"Thành công là một hành trình, không phải là một chỗ đến."'
+  ];
+  document.getElementById('dash-message').textContent = msgs[Math.floor(Math.random() * msgs.length)];
+
+  const list = document.getElementById('principles-progress-list');
+  list.innerHTML = PRINCIPLES.map(p => {
+    const done = state.principlesRead[p.key];
+    return `<div style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <div style="font-size:13px;color:var(--text-primary);font-weight:${done?'700':'400'}">${p.num}. ${p.title}</div>
+        <span class="badge ${done ? 'badge-green' : 'badge-gold'}">${done ? '✓ Đã đọc' : 'Chưa đọc'}</span>
+      </div>
+      <div class="progress-bar-wrap"><div class="progress-bar-fill" style="width:${done?'100':'0'}%"></div></div>
+    </div>`;
+  }).join('');
+}
+
+// ============================================================
+// RENDER ACTION
+// ============================================================
+function renderActions() {
+  const container = document.getElementById('action-container');
+  container.innerHTML = `
+    <div class="action-section">
+      <div class="action-section-header">
+        <div class="action-section-icon">⚡</div>
+        <div class="action-section-title">Hành Động Nhanh (dưới 10 phút)</div>
+      </div>
+      ${ACTIONS.quickActions.map(a => renderChecklistItem(a)).join('')}
+    </div>
+    <div class="action-section">
+      <div class="action-section-header">
+        <div class="action-section-icon">🌱</div>
+        <div class="action-section-title">Thói Quen Dài Hạn</div>
+      </div>
+      ${ACTIONS.habits.map(a => renderChecklistItem(a)).join('')}
+    </div>
+    <div class="action-section">
+      <div class="action-section-header">
+        <div class="action-section-icon">🔄</div>
+        <div class="action-section-title">Quy Tắc If–Then</div>
+      </div>
+      ${ACTIONS.ifThen.map(it => `
+        <div class="if-then-box">
+          <div class="if-then-row" style="margin-bottom:10px">
+            <span class="if-then-tag if-tag">NẾU</span>
+            <div class="if-then-text">${it.condition}</div>
+          </div>
+          <div class="if-then-row">
+            <span class="if-then-tag then-tag">THÌ</span>
+            <div class="if-then-text">${it.action}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+    <div class="action-section">
+      <div class="action-section-header">
+        <div class="action-section-icon">🚫</div>
+        <div class="action-section-title">Điều Cần Tránh</div>
+      </div>
+      ${ACTIONS.avoid.map(a => `
+        <div class="avoid-box">
+          <div class="avoid-icon">⚠️</div>
+          <div>${a}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderChecklistItem(a) {
+  const checked = state.checklistItems[a.id] || false;
+  return `<div class="checklist-item ${checked ? 'checked' : ''}" onclick="toggleChecklist('${a.id}')">
+    <div class="checklist-checkbox">${checked ? '✓' : ''}</div>
+    <div class="checklist-text">
+      <div class="checklist-title" style="${checked ? 'text-decoration:line-through;opacity:0.6' : ''}">${a.title}</div>
+      <div class="checklist-desc">${a.desc}</div>
+    </div>
+  </div>`;
+}
+
+function toggleChecklist(id) {
+  state.checklistItems[id] = !state.checklistItems[id];
+  saveState();
+  renderActions();
+}
+
+// ============================================================
+// RENDER MISTAKES
+// ============================================================
+function renderMistakes() {
+  const container = document.getElementById('mistakes-container');
+  container.innerHTML = MISTAKES.map((m, i) => `
+    <div class="mistake-card">
+      <div class="mistake-header">
+        <div class="mistake-num">${String(i+1).padStart(2,'0')}</div>
+        <div class="mistake-title">${m.title}</div>
+      </div>
+      <div class="mistake-example">📋 Ví dụ: ${m.example}</div>
+      <div class="mistake-fix"><span>✅</span><div>Cách khắc phục: ${m.fix}</div></div>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// QUIZ
+// ============================================================
+let quizState = { current: 0, score: 0, answered: false, answers: [] };
+let quizInitialized = false;
+
+function initQuiz() {
+  quizInitialized = true;
+  quizState = { current: 0, score: 0, answered: false, answers: new Array(QUIZ_QUESTIONS.length).fill(null) };
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const container = document.getElementById('quiz-main');
+  if (quizState.current >= QUIZ_QUESTIONS.length) {
+    const pct = Math.round(quizState.score / QUIZ_QUESTIONS.length * 100);
+    const msg = pct >= 80 ? 'Xuất sắc! Bạn đã thấm nhuần tinh thần các Tờ Kinh.' : pct >= 60 ? 'Tốt! Hãy đọc lại các nguyên lý để hiểu sâu hơn.' : 'Hãy đọc lại các Tờ Kinh và thử lại. Học là hành trình!';
+    if (quizState.score > (state.quizBestScore || 0)) {
+      state.quizBestScore = quizState.score;
+      saveState();
+    }
+    container.innerHTML = `
+      <div class="quiz-card">
+        <div class="quiz-result">
+          <div class="quiz-score">${quizState.score}/${QUIZ_QUESTIONS.length}</div>
+          <div class="quiz-score-label">${msg}</div>
+          <div style="font-size:32px;margin-bottom:20px">${pct>=80?'🏆':pct>=60?'⭐':'📚'}</div>
+          <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+            <button class="btn btn-gold" onclick="initQuiz()">↺ Làm lại</button>
+            <button class="btn btn-primary" onclick="showPage('principles')">📜 Ôn tờ kinh</button>
+          </div>
+        </div>
+      </div>`;
+    return;
+  }
+  const q = QUIZ_QUESTIONS[quizState.current];
+  container.innerHTML = `
+    <div class="quiz-progress-bar">
+      ${QUIZ_QUESTIONS.map((_, i) => `<div class="quiz-step ${i<quizState.current?'done':i===quizState.current?'current':''}"></div>`).join('')}
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-meta">
+        <div class="quiz-q-num">Câu ${quizState.current + 1} / ${QUIZ_QUESTIONS.length}</div>
+        <div class="quiz-principle">${q.principle}</div>
+      </div>
+      <div class="quiz-question">${q.question}</div>
+      <div class="quiz-options">
+        ${q.options.map((opt, i) => `
+          <button class="quiz-option" id="qopt-${i}" onclick="answerQuiz(${i})">${opt}</button>
+        `).join('')}
+      </div>
+      <div class="quiz-feedback" id="qfeedback"></div>
+      <div class="quiz-nav">
+        <button class="btn btn-primary btn-sm" id="qnext-btn" style="display:none" onclick="nextQuizQuestion()">Câu tiếp theo →</button>
+      </div>
+    </div>`;
+}
+
+function answerQuiz(idx) {
+  if (quizState.answered) return;
+  quizState.answered = true;
+  const q = QUIZ_QUESTIONS[quizState.current];
+  const isCorrect = idx === q.correct;
+  if (isCorrect) quizState.score++;
+  document.querySelectorAll('.quiz-option').forEach((el, i) => {
+    el.setAttribute('disabled', '');
+    if (i === q.correct) el.classList.add('correct');
+    else if (i === idx && !isCorrect) el.classList.add('wrong');
+  });
+  const fb = document.getElementById('qfeedback');
+  fb.className = `quiz-feedback show ${isCorrect ? 'correct-fb' : 'wrong-fb'}`;
+  fb.innerHTML = `<strong>${isCorrect ? '✓ Chính xác!' : '✗ Chưa đúng.'}</strong> ${q.explanation}`;
+  document.getElementById('qnext-btn').style.display = 'inline-flex';
+}
+
+function nextQuizQuestion() {
+  quizState.current++;
+  quizState.answered = false;
+  renderQuiz();
+}
+
+// ============================================================
+// FLASHCARDS
+// ============================================================
+let fcState = { cards: [...FLASHCARDS], current: 0, flipped: false };
+
+function initFlashcards() {
+  fcState.cards = [...FLASHCARDS];
+  fcState.current = 0;
+  fcState.flipped = false;
+  updateFlashcard();
+}
+
+function updateFlashcard() {
+  if (fcState.cards.length === 0) return;
+  const card = fcState.cards[fcState.current];
+  const fc = document.getElementById('fc-card');
+  if (fc) {
+    fc.classList.remove('flipped');
+    fcState.flipped = false;
+  }
+  document.getElementById('fc-current').textContent = fcState.current + 1;
+  document.getElementById('fc-total').textContent = fcState.cards.length;
+  document.getElementById('fc-front').innerHTML = `
+    <div class="fc-front-label">Tình huống / Trích dẫn</div>
+    <div class="fc-front-text">${card.front}</div>
+    <div class="fc-hint">↓ Nhấn để lật xem nguyên lý</div>
+  `;
+  document.getElementById('fc-back').innerHTML = `
+    <div class="fc-back-principle">${card.principle}</div>
+    <div class="fc-back-text">${card.back}</div>
+  `;
+  const fb = document.getElementById('fc-feedback');
+  if (fb) fb.style.display = 'none';
+
+  // Stats
+  const statsBar = document.getElementById('fc-stats-bar');
+  if (statsBar) {
+    const known = Object.values(state.flashcardProgress).filter(v => v === 'known').length;
+    const review = Object.values(state.flashcardProgress).filter(v => v === 'review').length;
+    statsBar.innerHTML = `
+      <span class="badge badge-green">✓ Đã thuộc: ${known}</span>
+      <span class="badge badge-red">↺ Cần ôn: ${review}</span>
+      <span class="badge badge-gold">Chưa đánh giá: ${FLASHCARDS.length - known - review}</span>
+    `;
+  }
+}
+
+function flipCard() {
+  const fc = document.getElementById('fc-card');
+  fcState.flipped = !fcState.flipped;
+  fc.classList.toggle('flipped', fcState.flipped);
+  const fb = document.getElementById('fc-feedback');
+  if (fb) fb.style.display = fcState.flipped ? 'flex' : 'none';
+}
+
+function nextCard() {
+  fcState.current = (fcState.current + 1) % fcState.cards.length;
+  updateFlashcard();
+}
+
+function prevCard() {
+  fcState.current = (fcState.current - 1 + fcState.cards.length) % fcState.cards.length;
+  updateFlashcard();
+}
+
+function shuffleCards() {
+  for (let i = fcState.cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [fcState.cards[i], fcState.cards[j]] = [fcState.cards[j], fcState.cards[i]];
+  }
+  fcState.current = 0;
+  updateFlashcard();
+}
+
+function resetCards() {
+  state.flashcardProgress = {};
+  saveState();
+  initFlashcards();
+}
+
+function markCard(status) {
+  const card = fcState.cards[fcState.current];
+  const key = 'fc_' + fcState.current;
+  state.flashcardProgress[key] = status;
+  saveState();
+  nextCard();
+}
+
+// ============================================================
+// JOURNAL
+// ============================================================
+function initJournal() {
+  const today = new Date();
+  document.getElementById('journal-today-date').textContent = today.toLocaleDateString('vi-VN', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+  const select = document.getElementById('journal-principle-select');
+  PRINCIPLES.forEach(p => {
+    const opt = document.createElement('option');
+    opt.value = p.key;
+    opt.textContent = `Tờ Kinh ${p.num}: ${p.title}`;
+    select.appendChild(opt);
+  });
+
+  const chips = document.getElementById('prompt-chips');
+  chips.innerHTML = JOURNAL_PROMPTS.map(p => `<button class="prompt-chip" onclick="insertPrompt(this)">${p}</button>`).join('');
+
+  renderJournalEntries();
+}
+
+function insertPrompt(el) {
+  const ta = document.getElementById('journal-textarea');
+  ta.value = (ta.value ? ta.value + '\n\n' : '') + el.textContent + '\n';
+  ta.focus();
+}
+
+function saveJournal() {
+  const text = document.getElementById('journal-textarea').value.trim();
+  if (!text) { alert('Vui lòng viết nội dung trước khi lưu.'); return; }
+  const principle = document.getElementById('journal-principle-select').value;
+  const principleObj = PRINCIPLES.find(p => p.key === principle);
+  const entry = {
+    id: Date.now(),
+    date: new Date().toLocaleDateString('vi-VN', { year:'numeric', month:'long', day:'numeric', hour:'2-digit', minute:'2-digit' }),
+    principle: principleObj ? `Tờ Kinh ${principleObj.num}: ${principleObj.title}` : 'Suy ngẫm tự do',
+    principleKey: principle,
+    text
+  };
+  state.journalEntries.unshift(entry);
+  saveState();
+  document.getElementById('journal-textarea').value = '';
+  document.getElementById('journal-principle-select').value = '';
+  renderJournalEntries();
+}
+
+function deleteJournal(id) {
+  if (!confirm('Xóa trang nhật ký này?')) return;
+  state.journalEntries = state.journalEntries.filter(e => e.id !== id);
+  saveState();
+  renderJournalEntries();
+}
+
+function renderJournalEntries() {
+  const list = document.getElementById('journal-list');
+  if (!state.journalEntries.length) {
+    list.innerHTML = `<div class="empty-state"><div class="empty-state-icon">📔</div><div class="empty-state-text">Chưa có trang nhật ký nào.<br>Bắt đầu ghi lại suy ngẫm của bạn hôm nay!</div></div>`;
+    return;
+  }
+  list.innerHTML = state.journalEntries.map(e => `
+    <div class="journal-entry">
+      <div class="journal-entry-header">
+        <div class="journal-entry-meta">
+          <span class="badge badge-gold">${e.principle}</span>
+          <span class="journal-entry-date">${e.date}</span>
+        </div>
+        <button class="delete-btn" onclick="deleteJournal(${e.id})">🗑</button>
+      </div>
+      <div class="journal-entry-text">${e.text}</div>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  loadState();
+  applyTheme();
+  renderPrinciples();
+  renderActions();
+  renderMistakes();
+  initJournal();
+  initFlashcards();
+  updateDashboard();
+  showPage(state.currentPage || 'home');
+});
+</script>
+</body>
+</html>
